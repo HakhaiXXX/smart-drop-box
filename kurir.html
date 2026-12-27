@@ -1,0 +1,1106 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kurir - Smart Drop Box</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      margin: 0;
+      padding: 16px;
+      color: #1e293b;
+    }
+
+    .container {
+      max-width: 480px;
+      margin: 25px auto;
+    }
+
+    .header {
+      background: #14213d;
+      color: white;
+      padding: 24px 20px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+    }
+
+    .header h1 { margin: 0; font-size: 25px; }
+
+    .header p {
+      margin: 8px 0 0;
+      color: #cbd5e1;
+      font-size: 17px;
+    }
+
+    .card {
+      background: white;
+      padding: 22px;
+      border-radius: 14px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    }
+
+    h2 {
+      margin: 0 0 22px;
+      font-size: 24px;
+      color: #14213d;
+    }
+
+    label {
+      display: block;
+      font-size: 19px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    input {
+      width: 100%;
+      padding: 17px;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 20px;
+      margin-bottom: 12px;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #2563eb;
+    }
+
+    button {
+      width: 100%;
+      min-height: 58px;
+      padding: 15px;
+      border: none;
+      border-radius: 10px;
+      background: #2563eb;
+      color: white;
+      font-size: 19px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    button:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+    }
+
+    #btnPakai {
+      display: none;
+      background: #16a34a;
+    }
+
+    #btnPaketLain {
+      display: none;
+      background: #2563eb;
+    }
+
+    .whatsapp-button {
+      display: none;
+      width: 100%;
+      min-height: 58px;
+      margin-top: 12px;
+      padding: 16px;
+      border-radius: 10px;
+      background: #16a34a;
+      color: #fff;
+      text-align: center;
+      text-decoration: none;
+      font-size: 17px;
+      font-weight: bold;
+    }
+
+    .status-title {
+      margin: 23px 0 10px;
+      font-size: 19px;
+      font-weight: bold;
+      color: #14213d;
+    }
+
+    #hasil {
+      min-height: 100px;
+      padding: 18px;
+      border-radius: 10px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1d4ed8;
+      font-size: 19px;
+      font-weight: bold;
+      line-height: 1.5;
+      white-space: pre-line;
+      overflow-wrap: anywhere;
+    }
+
+    #hasil.success {
+      background: #f0fdf4;
+      border-color: #86efac;
+      color: #166534;
+    }
+
+    #hasil.error {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #b91c1c;
+    }
+
+    #hasil.warning {
+      background: #fffbeb;
+      border-color: #fde68a;
+      color: #92400e;
+    }
+
+    #hasil .countdown-number {
+      display: block;
+      font-size: 76px;
+      line-height: 1.05;
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin: 4px 0 10px;
+    }
+
+    #hasil .status-main {
+      display: block;
+      font-size: 21px;
+      font-weight: 800;
+    }
+
+    .footer {
+      text-align: center;
+      color: #64748b;
+      font-size: 14px;
+      margin-top: 18px;
+    }
+
+    @media (max-width: 480px) {
+      body { padding: 12px; }
+      .container { margin: 12px auto; }
+      .card { padding: 18px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <h1>SMART DROP BOX</h1>
+    <p>Panel Penerimaan Paket</p>
+  </div>
+
+  <div class="card">
+
+    <section id="halamanUtama">
+
+      <h2>Cek Nomor Resi</h2>
+
+      <label for="resi">Masukkan nomor resi:</label>
+
+      <input
+        type="text"
+        id="resi"
+        placeholder="Nomor resi"
+        autocomplete="off"
+      >
+
+      <button id="btnCek" onclick="cekResi()">
+        CEK RESI
+      </button>
+
+      <div class="status-title">STATUS</div>
+
+      <div id="hasil" class="info" aria-live="polite">
+        Silakan masukkan nomor resi.
+      </div>
+
+      <a
+        id="btnWhatsAppPemilik"
+        class="whatsapp-button"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        HUBUNGI PEMILIK VIA WHATSAPP
+      </a>
+
+      <button id="btnPakai" onclick="pakaiResi()">
+        BUKA PINTU BOX
+      </button>
+
+    </section>
+
+    <section id="halamanSelesai" style="display:none">
+
+      <div style="text-align:center;padding:12px 0">
+
+        <div style="font-size:65px;color:#16a34a">✓</div>
+
+        <h2 style="color:#15803d;margin-bottom:14px">
+          PENGIRIMAN BERHASIL!
+        </h2>
+
+        <p style="font-size:20px;line-height:1.5;font-weight:bold">
+          Terima kasih telah mengantarkan paket.
+        </p>
+
+        <p style="font-size:18px;line-height:1.5">
+          Paket berhasil diterima oleh Smart Drop Box.
+        </p>
+
+      </div>
+
+      <button id="btnPaketLain" onclick="paketLain()">
+        ANTAR PAKET LAIN
+      </button>
+
+    </section>
+
+  </div>
+
+  <div class="footer">SMART DROP BOX</div>
+
+</div>
+
+<script>
+
+// =====================================
+// KONFIGURASI SUPABASE
+// =====================================
+
+const SUPABASE_URL =
+  "https://yfzdvrmryzmegykpocvw.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_d5emJAlxb0Sh0iPfTGL2lg_vEs0a87Z";
+
+const EDGE_FUNCTION =
+  SUPABASE_URL + "/functions/v1/smartdrop-auth";
+
+// =====================================
+// PENGATURAN
+// =====================================
+
+const INTERVAL_STATUS = 1500;
+const NOMOR_WA_PEMILIK = "6282114396533";
+
+// =====================================
+// VARIABEL
+// =====================================
+
+let currentResi = null;
+let sedangProses = false;
+let resiSudahDikirim = false;
+let nomorPemeriksaan = 0;
+
+let intervalPemantauan = null;
+let sedangMemantau = false;
+let statusRequestAktif = false;
+let intervalPersetujuanOwner = null;
+let sedangMenungguOwner = false;
+
+// =====================================
+// ELEMEN HTML
+// =====================================
+
+const inputResi = document.getElementById("resi");
+const btnCek = document.getElementById("btnCek");
+const btnPakai = document.getElementById("btnPakai");
+const btnPaketLain = document.getElementById("btnPaketLain");
+
+const hasil = document.getElementById("hasil");
+const btnWhatsAppPemilik =
+  document.getElementById("btnWhatsAppPemilik");
+
+const halamanUtama =
+  document.getElementById("halamanUtama");
+
+const halamanSelesai =
+  document.getElementById("halamanSelesai");
+
+// =====================================
+// KOMUNIKASI SUPABASE PROXY
+// SEMUA KOMUNIKASI ESP32 MELALUI SINI
+// =====================================
+
+async function requestProxy(action, nomorResi = null) {
+
+  const payload = { action };
+
+  if (nomorResi) {
+    payload.nomor_resi = nomorResi;
+  }
+
+  const response = await fetch(EDGE_FUNCTION, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "apikey": SUPABASE_KEY
+    },
+    body: JSON.stringify(payload),
+    cache: "no-store"
+  });
+
+  const raw = await response.text();
+
+  let data;
+
+  try {
+    data = JSON.parse(raw);
+  } catch (_) {
+    throw new Error("Respons server tidak valid.");
+  }
+
+  console.log("PROXY:", action, response.status, data);
+
+  if (!response.ok) {
+    const error = new Error(
+      data.message || "Komunikasi dengan perangkat gagal."
+    );
+
+    error.status = response.status;
+    error.data = data;
+    error.boxFull = data.box_full === true;
+
+    throw error;
+  }
+
+  return data;
+}
+
+// =====================================
+// TAMPILKAN STATUS
+// =====================================
+
+function tampilkanStatus(pesan, jenis = "info") {
+  hasil.textContent = pesan;
+  hasil.className = jenis;
+}
+
+function tampilkanTombolWhatsApp(pesan) {
+  const url =
+    "https://wa.me/" +
+    NOMOR_WA_PEMILIK +
+    "?text=" +
+    encodeURIComponent(pesan);
+
+  btnWhatsAppPemilik.href = url;
+  btnWhatsAppPemilik.style.display = "block";
+}
+
+function sembunyikanTombolWhatsApp() {
+  btnWhatsAppPemilik.style.display = "none";
+  btnWhatsAppPemilik.removeAttribute("href");
+}
+
+// =====================================
+// RESET VALIDASI
+// =====================================
+
+function resetValidasi() {
+
+  sembunyikanTombolWhatsApp();
+
+  currentResi = null;
+  resiSudahDikirim = false;
+
+  btnPakai.style.display = "none";
+  btnPakai.disabled = true;
+}
+
+// =====================================
+// LAPORKAN RESI DITOLAK
+// MELALUI SUPABASE PROXY
+// =====================================
+
+async function laporkanPercobaanGagalKeESP32(resi) {
+
+  const data = await requestProxy(
+    "device_failed",
+    resi
+  );
+
+  return {
+    tercatat: true,
+    jumlah: Number(data.failed_count || 0),
+    menungguOwner: data.owner_approval_required === true,
+    data
+  };
+}
+
+// =====================================
+// PANTAU PERSETUJUAN OWNER
+// =====================================
+
+function mulaiPantauPersetujuanOwner() {
+
+  sedangMenungguOwner = true;
+
+  if (intervalPersetujuanOwner !== null) return;
+
+  periksaPersetujuanOwner();
+
+  intervalPersetujuanOwner = setInterval(
+    periksaPersetujuanOwner,
+    1500
+  );
+}
+
+function hentikanPantauPersetujuanOwner() {
+
+  sedangMenungguOwner = false;
+
+  if (intervalPersetujuanOwner !== null) {
+    clearInterval(intervalPersetujuanOwner);
+    intervalPersetujuanOwner = null;
+  }
+}
+
+async function periksaPersetujuanOwner() {
+
+  if (!sedangMenungguOwner) return;
+
+  try {
+
+    const data = await requestProxy("device_status");
+
+    if (data.ok !== true) return;
+
+    if (data.approval_status === "approved") {
+
+      hentikanPantauPersetujuanOwner();
+
+      btnCek.disabled = false;
+
+      tampilkanStatus(
+        "AKSES DISETUJUI\nSILAKAN CEK RESI KEMBALI",
+        "success"
+      );
+
+      return;
+    }
+
+    if (
+      data.approval_status === "rejected" ||
+      data.owner_lockout === true
+    ) {
+
+      btnCek.disabled = true;
+      btnPakai.style.display = "none";
+
+      tampilkanStatus(
+        "AKSES DITOLAK\nSILAKAN HUBUNGI PEMILIK",
+        "error"
+      );
+
+      return;
+    }
+
+    if (
+      data.approval_status === "waiting" ||
+      data.owner_waiting === true
+    ) {
+
+      btnCek.disabled = true;
+
+      tampilkanStatus(
+        "AKSES DITAHAN\nMENUNGGU PERSETUJUAN PEMILIK",
+        "warning"
+      );
+
+      return;
+    }
+
+    if (
+      data.approval_status === "none" &&
+      data.owner_lockout !== true &&
+      data.owner_waiting !== true
+    ) {
+
+      hentikanPantauPersetujuanOwner();
+
+      btnCek.disabled = false;
+
+      tampilkanStatus(
+        "AKSES DAPAT DIGUNAKAN KEMBALI\nSILAKAN CEK RESI",
+        "success"
+      );
+    }
+
+  } catch (error) {
+
+    console.log(
+      "Menunggu keputusan pemilik:",
+      error.message
+    );
+
+  }
+}
+
+// =====================================
+// CEK RESI SUPABASE
+// =====================================
+
+async function cekResi() {
+
+  if (sedangProses) return;
+
+  hentikanPantauPersetujuanOwner();
+
+  const resi = inputResi.value.trim();
+
+  resetValidasi();
+
+  if (!resi) {
+    tampilkanStatus(
+      "Nomor resi belum diisi.",
+      "warning"
+    );
+    return;
+  }
+
+  const idPemeriksaan = ++nomorPemeriksaan;
+
+  sedangProses = true;
+  btnCek.disabled = true;
+
+  tampilkanStatus(
+    "Sedang memeriksa nomor resi...",
+    "info"
+  );
+
+  try {
+
+    const data = await requestProxy("check", resi);
+
+    if (idPemeriksaan !== nomorPemeriksaan) return;
+
+    if (data.ok !== true) {
+      throw new Error("Pemeriksaan resi gagal.");
+    }
+
+    if (
+      data.status === "diproses" ||
+      data.status === "terpakai"
+    ) {
+
+      const laporan =
+        await laporkanPercobaanGagalKeESP32(resi);
+
+      if (idPemeriksaan !== nomorPemeriksaan) return;
+
+      if (laporan.menungguOwner) {
+
+        mulaiPantauPersetujuanOwner();
+        btnCek.disabled = true;
+
+        tampilkanStatus(
+          "RESI GAGAL 3 KALI. AKSES DITAHAN. SILAKAN HUBUNGI PEMILIK.",
+          "error"
+        );
+
+        tampilkanTombolWhatsApp(
+          "Halo, saya kurir. Nomor resi gagal divalidasi sebanyak 3 kali sehingga akses Smart Drop Box ditahan. Mohon bantuannya untuk melakukan konfirmasi."
+        );
+
+      } else {
+
+        tampilkanStatus(
+          data.status === "diproses"
+            ? "Resi ini sedang digunakan. Percobaan gagal tercatat (" + laporan.jumlah + "/3)."
+            : "Resi ini sudah pernah digunakan. Percobaan gagal tercatat (" + laporan.jumlah + "/3).",
+          "error"
+        );
+
+      }
+
+    }
+
+    else if (
+      data.valid === true &&
+      data.status === "aktif"
+    ) {
+
+      currentResi = resi;
+
+      tampilkanStatus(
+        "RESI COCOK!\nTekan tombol di bawah untuk melanjutkan.",
+        "success"
+      );
+
+      btnPakai.style.display = "block";
+      btnPakai.disabled = false;
+
+    }
+
+    else if (data.valid === false) {
+
+      const laporan =
+        await laporkanPercobaanGagalKeESP32(resi);
+
+      if (idPemeriksaan !== nomorPemeriksaan) return;
+
+      if (laporan.menungguOwner) {
+
+        mulaiPantauPersetujuanOwner();
+        btnCek.disabled = true;
+
+        tampilkanStatus(
+          "RESI GAGAL 3 KALI. AKSES DITAHAN. SILAKAN HUBUNGI PEMILIK.",
+          "error"
+        );
+
+        tampilkanTombolWhatsApp(
+          "Halo, saya kurir. Nomor resi gagal divalidasi sebanyak 3 kali sehingga akses Smart Drop Box ditahan. Mohon bantuannya untuk melakukan konfirmasi."
+        );
+
+      } else {
+
+        tampilkanStatus(
+          "Nomor resi tidak ditemukan. Percobaan gagal tercatat (" + laporan.jumlah + "/3).",
+          "error"
+        );
+
+      }
+
+    }
+
+    else {
+
+      tampilkanStatus(
+        "Status resi tidak dikenali. Hubungi admin.",
+        "warning"
+      );
+
+    }
+
+  } catch (error) {
+
+    console.error(error);
+
+    tampilkanStatus(
+      "Tidak dapat memeriksa resi. " + error.message,
+      "error"
+    );
+
+  } finally {
+
+    if (idPemeriksaan === nomorPemeriksaan) {
+      sedangProses = false;
+      btnCek.disabled = false;
+    }
+
+  }
+}
+
+// =====================================
+// COUNTDOWN
+// =====================================
+
+function jeda(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+async function jalankanCountdown() {
+
+  for (const angka of [3, 2, 1]) {
+
+    hasil.className = "success";
+
+    hasil.innerHTML =
+      '<span class="countdown-number">' +
+      angka +
+      '</span><span class="status-main">MEMBUKA KUNCI BOX</span>';
+
+    await jeda(1000);
+  }
+}
+
+// =====================================
+// KONTROL TAMPILAN KURIR
+// =====================================
+
+function sembunyikanKontrolKurir() {
+
+  inputResi.style.display = "none";
+
+  if (inputResi.previousElementSibling) {
+    inputResi.previousElementSibling.style.display = "none";
+  }
+
+  btnCek.style.display = "none";
+  btnPakai.style.display = "none";
+}
+
+function tampilkanKontrolKurir() {
+
+  inputResi.style.display = "block";
+
+  if (inputResi.previousElementSibling) {
+    inputResi.previousElementSibling.style.display = "block";
+  }
+
+  btnCek.style.display = "block";
+  btnPakai.style.display = currentResi ? "block" : "none";
+}
+
+// =====================================
+// KIRIM RESI KE ESP32
+// MELALUI SUPABASE PROXY
+// =====================================
+
+async function pakaiResi() {
+
+  if (
+    sedangProses ||
+    !currentResi ||
+    resiSudahDikirim
+  ) return;
+
+  sedangProses = true;
+
+  btnCek.disabled = true;
+  btnPakai.disabled = true;
+
+  sembunyikanKontrolKurir();
+
+  const countdownSelesai = jalankanCountdown();
+
+  try {
+
+    const requestESP32 = requestProxy(
+      "device_authorize",
+      currentResi
+    ).then(data => {
+
+      console.log("RESPON ESP32:", data);
+
+      if (
+        data.ok !== true ||
+        data.authorized !== true
+      ) {
+
+        const error = new Error(
+          data.message || "Smart Drop Box belum siap."
+        );
+
+        error.boxFull = data.box_full === true;
+
+        throw error;
+      }
+
+      return data;
+    });
+
+    const [data] = await Promise.all([
+      requestESP32,
+      countdownSelesai
+    ]);
+
+    console.log("AKSES KURIR DITERIMA:", data);
+
+    resiSudahDikirim = true;
+    inputResi.disabled = true;
+
+    tampilkanStatus(
+      "MEMERIKSA STATUS BOX...",
+      "info"
+    );
+
+    mulaiPemantauan();
+
+  } catch (error) {
+
+    console.error("ERROR ESP32:", error);
+
+    await countdownSelesai.catch(() => {});
+
+    tampilkanKontrolKurir();
+
+    btnPakai.disabled = false;
+    btnCek.disabled = false;
+
+    if (error.boxFull === true) {
+
+      tampilkanStatus(
+        "BOX PENUH. PAKET BELUM DAPAT DITERIMA. SILAKAN HUBUNGI PEMILIK UNTUK MENGOSONGKAN BOX.",
+        "error"
+      );
+
+      tampilkanTombolWhatsApp(
+        "Halo, saya kurir. Saya sedang mengantarkan paket, tetapi Smart Drop Box terdeteksi penuh. Mohon bantuannya untuk mengosongkan box agar paket dapat diterima."
+      );
+
+      btnPakai.style.display = "none";
+
+    } else {
+
+      tampilkanStatus(
+        "GAGAL MEMBUKA BOX\n" + error.message,
+        "error"
+      );
+
+    }
+
+  } finally {
+
+    sedangProses = false;
+
+  }
+}
+
+// =====================================
+// MULAI PEMANTAUAN STATUS ESP32
+// =====================================
+
+function mulaiPemantauan() {
+
+  hentikanPemantauan();
+
+  sedangMemantau = true;
+
+  intervalPemantauan = setInterval(
+    periksaStatusESP32,
+    INTERVAL_STATUS
+  );
+
+  periksaStatusESP32();
+}
+
+// =====================================
+// PERIKSA STATUS TRANSAKSI
+// MELALUI SUPABASE PROXY
+// =====================================
+
+async function periksaStatusESP32() {
+
+  if (
+    !sedangMemantau ||
+    !currentResi ||
+    statusRequestAktif
+  ) return;
+
+  statusRequestAktif = true;
+
+  try {
+
+    const resiSaatRequest = currentResi;
+
+    const data = await requestProxy(
+      "device_status",
+      resiSaatRequest
+    );
+
+    console.log("STATUS TRANSAKSI:", data);
+
+    if (!sedangMemantau) return;
+    if (currentResi !== resiSaatRequest) return;
+    if (data.ok !== true) return;
+    if (data.resi !== currentResi) return;
+
+    if (
+      data.completed === true &&
+      data.package_detected === true &&
+      data.door_closed === true &&
+      data.locked === true
+    ) {
+
+      tampilkanHalamanSelesai();
+      return;
+    }
+
+    if (
+      data.inspection_done === true &&
+      data.package_detected === false &&
+      data.door_closed === true &&
+      data.locked === true
+    ) {
+
+      hentikanPemantauan();
+
+      resiSudahDikirim = false;
+
+      inputResi.value = currentResi || "";
+      inputResi.disabled = false;
+
+      tampilkanKontrolKurir();
+
+      btnPakai.style.display = "none";
+      btnCek.disabled = false;
+
+      tampilkanStatus(
+        "PAKET TIDAK TERDETEKSI. SILAKAN CEK RESI KEMBALI.",
+        "error"
+      );
+
+      return;
+    }
+
+    if (
+      data.opening_timeout === true &&
+      data.door_closed === true &&
+      data.completed !== true
+    ) {
+
+      hentikanPemantauan();
+
+      tampilkanKontrolKurir();
+
+      btnPakai.style.display = "none";
+      btnCek.disabled = false;
+
+      tampilkanStatus(
+        "PINTU TIDAK TERBUKA. SILAKAN CEK RESI KEMBALI.",
+        "error"
+      );
+
+      return;
+    }
+
+    if (data.door_closed === false) {
+
+      tampilkanStatus(
+        "MASUKKAN PAKET",
+        "success"
+      );
+
+    } else if (data.locked === false) {
+
+      tampilkanStatus(
+        "KUNCI BOX TERBUKA",
+        "success"
+      );
+
+    }
+
+  } catch (error) {
+
+    console.log(
+      "Menunggu status ESP32:",
+      error.message
+    );
+
+  } finally {
+
+    statusRequestAktif = false;
+
+  }
+}
+
+// =====================================
+// HALAMAN SELESAI
+// =====================================
+
+function tampilkanHalamanSelesai() {
+
+  hentikanPemantauan();
+
+  halamanUtama.style.display = "none";
+  halamanSelesai.style.display = "block";
+
+  btnPaketLain.style.display = "block";
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+}
+
+// =====================================
+// HENTIKAN PEMANTAUAN
+// =====================================
+
+function hentikanPemantauan() {
+
+  sedangMemantau = false;
+
+  if (intervalPemantauan !== null) {
+
+    clearInterval(intervalPemantauan);
+    intervalPemantauan = null;
+
+  }
+}
+
+// =====================================
+// ANTAR PAKET LAIN
+// =====================================
+
+function paketLain() {
+
+  hentikanPemantauan();
+  hentikanPantauPersetujuanOwner();
+
+  currentResi = null;
+  resiSudahDikirim = false;
+  sedangProses = false;
+  statusRequestAktif = false;
+
+  nomorPemeriksaan++;
+
+  inputResi.value = "";
+  inputResi.disabled = false;
+
+  btnCek.disabled = false;
+
+  btnPakai.style.display = "none";
+  btnPakai.disabled = true;
+  btnPakai.textContent = "BUKA PINTU BOX";
+
+  tampilkanKontrolKurir();
+
+  halamanSelesai.style.display = "none";
+  halamanUtama.style.display = "block";
+
+  tampilkanStatus(
+    "Silakan masukkan nomor resi.",
+    "info"
+  );
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
+  inputResi.focus();
+}
+
+// =====================================
+// RESET SAAT RESI DIUBAH
+// =====================================
+
+inputResi.addEventListener("input", function() {
+
+  if (sedangProses || resiSudahDikirim) return;
+
+  nomorPemeriksaan++;
+
+  resetValidasi();
+
+  tampilkanStatus(
+    "Silakan periksa nomor resi.",
+    "info"
+  );
+
+});
+
+// =====================================
+// ENTER UNTUK CEK RESI
+// =====================================
+
+inputResi.addEventListener("keydown", function(event) {
+
+  if (event.key === "Enter") {
+    cekResi();
+  }
+
+});
+
+</script>
+
+</body>
+</html>
