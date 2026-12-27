@@ -5,10 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0b1730">
   <title>Admin | Smart Drop Box</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>  <style>
+
+  <style>
     :root {
       --navy:#0b1730; --navy2:#122448; --blue:#3267e9; --blue2:#2454ce;
       --bg:#f3f6fb; --card:#fff; --text:#17233b; --muted:#71809a;
@@ -93,83 +95,198 @@
     .modal{background:#fff;width:min(100%,420px);border-radius:18px;padding:24px;box-shadow:0 24px 70px #0003}
     .modal h3{margin:0 0 8px}.modal p{font-size:13px;color:var(--muted);line-height:1.6;margin:0 0 18px}
     .modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:18px}
-    @media(max-width:1100px){.content-grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+    @media(max-width:1100px){
+      .content-grid{grid-template-columns:1fr}
+      .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
     @media(max-width:700px){
       .sidebar{position:static;width:auto;height:auto;padding:12px 16px;display:block}
-      .brand{padding:0;gap:10px}.brand-icon{width:38px;height:38px}.sidebar .nav-label{display:block;margin:12px 0 6px}.sidebar nav{display:flex;gap:6px;overflow-x:auto}.sidebar-bottom{display:none}.sidebar nav .nav-item{width:auto;white-space:nowrap;padding:10px 12px}.sidebar nav .nav-item span{display:inline}
+      .brand{padding:0;gap:10px}.brand-icon{width:38px;height:38px}
+      .sidebar .nav-label{display:block;margin:12px 0 6px}
+      .sidebar nav{display:flex;gap:6px;overflow-x:auto}
+      .sidebar-bottom{display:none}
+      .sidebar nav .nav-item{width:auto;white-space:nowrap;padding:10px 12px}
+      .sidebar nav .nav-item span{display:inline}
       .main{margin:0;padding:20px 14px 30px}
-      .topbar{align-items:flex-start;margin-bottom:20px}.topbar h1{font-size:23px}
-      .top-actions{display:none}.mobile-brand{display:block;font-size:11px;color:var(--muted);margin-top:5px}
-      .stats{gap:10px;margin-bottom:14px}.stat{padding:15px;border-radius:15px}
-      .stat-number{font-size:24px;margin-top:10px}.stat-top{font-size:11px}.stat-icon{width:30px;height:30px}
-      .content-grid{gap:14px}.panel-head{padding:17px}.panel-body{padding:17px}
-      .toolbar{padding:13px;flex-wrap:wrap}.search-wrap{flex-basis:100%}.filter{flex:1;max-width:none}.count{margin-left:auto}
-      .table-wrap{display:none}.mobile-list{display:block}
+      .topbar{align-items:flex-start;margin-bottom:20px}
+      .topbar h1{font-size:23px}
+      .top-actions{display:none}
+      .mobile-brand{display:block;font-size:11px;color:var(--muted);margin-top:5px}
+      .stats{gap:10px;margin-bottom:14px}
+      .stat{padding:15px;border-radius:15px}
+      .stat-number{font-size:24px;margin-top:10px}
+      .stat-top{font-size:11px}
+      .stat-icon{width:30px;height:30px}
+      .content-grid{gap:14px}
+      .panel-head{padding:17px}
+      .panel-body{padding:17px}
+      .toolbar{padding:13px;flex-wrap:wrap}
+      .search-wrap{flex-basis:100%}
+      .filter{flex:1;max-width:none}
+      .count{margin-left:auto}
+      .table-wrap{display:none}
+      .mobile-list{display:block}
       .panel-head h2{font-size:15px}
       .toast{right:12px;bottom:12px}
     }
-    @media(max-width:380px){.stats{grid-template-columns:1fr 1fr}.stat{padding:12px}.stat-number{font-size:22px}.meta-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:380px){
+      .stats{grid-template-columns:1fr 1fr}
+      .stat{padding:12px}
+      .stat-number{font-size:22px}
+      .meta-grid{grid-template-columns:1fr 1fr}
+    }
   </style>
 </head>
+
 <body>
   <section id="loginView" class="login-wrap">
     <div class="login-card">
       <div class="brand-mark">▣</div>
       <h1>Admin Smart Drop Box</h1>
       <p class="sub">Masuk menggunakan akun admin yang telah dibuat melalui Supabase Authentication.</p>
+
       <form id="loginForm">
-        <div class="field"><label for="email">Email admin</label><input id="email" type="email" autocomplete="username" placeholder="admin@email.com" required></div>
-        <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Masukkan password" required></div>
+        <div class="field">
+          <label for="email">Email admin</label>
+          <input id="email" type="email" autocomplete="username" placeholder="admin@email.com" required>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" type="password" autocomplete="current-password" placeholder="Masukkan password" required>
+        </div>
+
         <button class="btn btn-primary" id="loginBtn" type="submit">Masuk ke Dashboard</button>
         <div id="loginError" class="error"></div>
       </form>
+
       <p class="hint">Akses dibatasi untuk UID admin yang diizinkan pada konfigurasi database. Pendaftaran akun tidak tersedia dari halaman ini.</p>
     </div>
   </section>
 
   <div id="appView" class="app hidden">
     <aside class="sidebar">
-      <div class="brand"><div class="brand-icon">▣</div><div><strong>SMART DROP BOX</strong><small>Control Dashboard</small></div></div>
+      <div class="brand">
+        <div class="brand-icon">▣</div>
+        <div>
+          <strong>SMART DROP BOX</strong>
+          <small>Control Dashboard</small>
+        </div>
+      </div>
+
       <div class="nav-label">MENU UTAMA</div>
-      <nav aria-label="Menu utama"><button type="button" class="nav-item active" data-page="dashboard">▦ <span>Dashboard</span></button><button type="button" class="nav-item" data-page="management">▤ <span>Manajemen Resi</span></button></nav>
-      <div class="sidebar-bottom"><div class="user-email" id="sideEmail"></div><button class="btn btn-ghost" id="logoutBtn" style="width:100%">Keluar</button></div>
+
+      <nav aria-label="Menu utama">
+        <button type="button" class="nav-item active" data-page="dashboard">▦ <span>Dashboard</span></button>
+        <button type="button" class="nav-item" data-page="management">▤ <span>Manajemen Resi</span></button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="user-email" id="sideEmail"></div>
+        <button class="btn btn-ghost" id="logoutBtn" style="width:100%">Keluar</button>
+      </div>
     </aside>
 
     <main class="main">
       <header class="topbar">
-        <div><div class="eyebrow" id="pageEyebrow">Overview</div><h1 id="pageTitle">Dashboard Admin</h1><div class="welcome" id="pageWelcome">Ringkasan aktivitas Smart Drop Box.</div><div class="mobile-brand">SMART DROP BOX · PANEL ADMIN</div></div>
-        <div class="top-actions"><span class="user-email" id="topEmail" style="color:#71809a;margin:0"></span><button class="btn btn-ghost" id="logoutBtnTop">Keluar</button></div>
+        <div>
+          <div class="eyebrow" id="pageEyebrow">Overview</div>
+          <h1 id="pageTitle">Dashboard Admin</h1>
+          <div class="welcome" id="pageWelcome">Ringkasan aktivitas Smart Drop Box.</div>
+          <div class="mobile-brand">SMART DROP BOX · PANEL ADMIN</div>
+        </div>
+
+        <div class="top-actions">
+          <span class="user-email" id="topEmail" style="color:#71809a;margin:0"></span>
+          <button class="btn btn-ghost" id="logoutBtnTop">Keluar</button>
+        </div>
       </header>
 
       <section class="stats" id="dashboardSection">
-        <div class="stat"><div class="stat-top"><span>Total Resi</span><span class="stat-icon">▤</span></div><div class="stat-number" id="totalCount">0</div><div class="stat-note">Seluruh data resi</div></div>
-        <div class="stat"><div class="stat-top"><span>Aktif</span><span class="stat-icon">✓</span></div><div class="stat-number" id="activeCount">0</div><div class="stat-note">Siap divalidasi kurir</div></div>
-        <div class="stat"><div class="stat-top"><span>Diproses</span><span class="stat-icon">◷</span></div><div class="stat-number" id="processingCount">0</div><div class="stat-note">Sedang dalam transaksi</div></div>
-        <div class="stat"><div class="stat-top"><span>Terpakai</span><span class="stat-icon">✓</span></div><div class="stat-number" id="usedCount">0</div><div class="stat-note">Paket telah diterima</div></div>
+        <div class="stat">
+          <div class="stat-top"><span>Total Resi</span><span class="stat-icon">▤</span></div>
+          <div class="stat-number" id="totalCount">0</div>
+          <div class="stat-note">Seluruh data resi</div>
+        </div>
+
+        <div class="stat">
+          <div class="stat-top"><span>Aktif</span><span class="stat-icon">✓</span></div>
+          <div class="stat-number" id="activeCount">0</div>
+          <div class="stat-note">Siap divalidasi kurir</div>
+        </div>
+
+        <div class="stat">
+          <div class="stat-top"><span>Diproses</span><span class="stat-icon">◷</span></div>
+          <div class="stat-number" id="processingCount">0</div>
+          <div class="stat-note">Sedang dalam transaksi</div>
+        </div>
+
+        <div class="stat">
+          <div class="stat-top"><span>Terpakai</span><span class="stat-icon">✓</span></div>
+          <div class="stat-number" id="usedCount">0</div>
+          <div class="stat-note">Paket telah diterima</div>
+        </div>
       </section>
 
       <section class="content-grid hidden" id="managementSection">
         <div class="panel">
-          <div class="panel-head"><h2 id="formTitle">Tambah Nomor Resi</h2><p>Daftarkan nomor resi agar dapat divalidasi oleh kurir.</p></div>
+          <div class="panel-head">
+            <h2 id="formTitle">Tambah Nomor Resi</h2>
+            <p>Daftarkan nomor resi agar dapat divalidasi oleh kurir.</p>
+          </div>
+
           <div class="panel-body">
             <label class="form-label" for="resiInput">Nomor Resi</label>
             <input class="form-input" id="resiInput" type="text" maxlength="100" placeholder="Contoh: JX123456789" autocomplete="off">
-            <div class="form-actions"><button class="btn btn-primary" id="saveResiBtn">Tambah Resi</button><button class="btn btn-ghost hidden" id="cancelEditBtn">Batal</button></div>
+
+            <div class="form-actions">
+              <button class="btn btn-primary" id="saveResiBtn">Tambah Resi</button>
+              <button class="btn btn-ghost hidden" id="cancelEditBtn">Batal</button>
+            </div>
+
             <p class="note">Resi berstatus <b>diproses</b> atau <b>terpakai</b> tidak dapat diedit maupun dihapus untuk menjaga riwayat transaksi.</p>
           </div>
         </div>
 
         <div class="panel">
-          <div class="panel-head"><h2>Daftar Resi</h2><p>Riwayat pendaftaran dan status penggunaan nomor resi.</p></div>
+          <div class="panel-head">
+            <h2>Daftar Resi</h2>
+            <p>Riwayat pendaftaran dan status penggunaan nomor resi.</p>
+          </div>
+
           <div class="toolbar">
-            <div class="search-wrap"><input id="searchInput" class="search-input" placeholder="Cari nomor resi..."></div>
-            <select id="statusFilter" class="filter"><option value="semua">Semua Status</option><option value="aktif">Aktif</option><option value="diproses">Diproses</option><option value="terpakai">Terpakai</option></select>
+            <div class="search-wrap">
+              <input id="searchInput" class="search-input" placeholder="Cari nomor resi...">
+            </div>
+
+            <select id="statusFilter" class="filter">
+              <option value="semua">Semua Status</option>
+              <option value="aktif">Aktif</option>
+              <option value="diproses">Diproses</option>
+              <option value="terpakai">Terpakai</option>
+            </select>
+
             <span class="count" id="resultCount">0 data</span>
           </div>
+
           <div class="table-wrap">
-            <table><thead><tr><th>Nomor Resi</th><th>Status</th><th>Ditambahkan</th><th>Digunakan</th><th>Aksi</th></tr></thead><tbody id="desktopRows"></tbody></table>
+            <table>
+              <thead>
+                <tr>
+                  <th>Nomor Resi</th>
+                  <th>Status</th>
+                  <th>Ditambahkan</th>
+                  <th>Digunakan</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="desktopRows"></tbody>
+            </table>
+
             <div id="desktopEmpty" class="empty">Belum ada data resi.</div>
           </div>
+
           <div id="mobileRows" class="mobile-list"></div>
           <div id="mobileEmpty" class="empty">Belum ada data resi.</div>
         </div>
@@ -178,152 +295,288 @@
   </div>
 
   <div id="confirmModal" class="modal-backdrop hidden">
-    <div class="modal"><h3>Hapus nomor resi?</h3><p id="confirmText">Data yang dihapus tidak dapat dikembalikan.</p><div class="modal-actions"><button class="btn btn-ghost" id="cancelDeleteBtn">Batal</button><button class="btn btn-danger" id="confirmDeleteBtn">Ya, Hapus</button></div></div>
+    <div class="modal">
+      <h3>Hapus nomor resi?</h3>
+      <p id="confirmText">Data yang dihapus tidak dapat dikembalikan.</p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="cancelDeleteBtn">Batal</button>
+        <button class="btn btn-danger" id="confirmDeleteBtn">Ya, Hapus</button>
+      </div>
+    </div>
   </div>
+
   <div id="toast" class="toast hidden"></div>
 
-<script>
+<script type="module">
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
 (() => {
   // =========================================================
   // KONFIGURASI PROJECT
   // =========================================================
+
   const SUPABASE_URL = "https://yfzdvrmryzmegykpocvw.supabase.co";
+
   // Anon/publishable key boleh berada di frontend jika RLS aktif.
   const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlmemR2cm1yeXptZWd5a3BvY3Z3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY3MDA1NzQsImV4cCI6MjA5MjI3NjU3NH0.bMLNDBhTmw6CmjNcpu481vsgE7ZJDGzzFwvyxvW5OVo";
-  // GANTI dengan UID user admin dari Supabase > Authentication > Users.
-  // UID yang sama harus dipasang pada SQL policy di file pendamping.
+
+  // UID admin dari Supabase Authentication > Users.
   const ADMIN_UID = "0885c1fb-ef98-41ab-b9c4-592a5dd6b1e9";
 
   const TABLE = "tabel_resi";
-  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+  // Inisialisasi Supabase menggunakan ES Module.
+  const db = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
   let rows = [];
   let editingResi = null;
   let deletingResi = null;
 
   const $ = (id) => document.getElementById(id);
-  const esc = (value) => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+  const esc = (value) => String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[c]));
+
   const notify = (message) => {
     $("toast").textContent = message;
     $("toast").classList.remove("hidden");
     clearTimeout(notify.timer);
     notify.timer = setTimeout(() => $("toast").classList.add("hidden"), 3200);
   };
+
   const dateText = (value) => {
     if (!value) return "—";
+
     const d = new Date(value);
+
     if (Number.isNaN(d.getTime())) return "—";
-    return new Intl.DateTimeFormat("id-ID", {dateStyle:"medium",timeStyle:"short"}).format(d);
+
+    return new Intl.DateTimeFormat("id-ID", {
+      dateStyle:"medium",
+      timeStyle:"short"
+    }).format(d);
   };
+
   const statusHtml = (status) => {
     const s = ["aktif","diproses","terpakai"].includes(status) ? status : "aktif";
-    const label = s === "diproses" ? "Diproses" : s === "terpakai" ? "Terpakai" : "Aktif";
+
+    const label = s === "diproses"
+      ? "Diproses"
+      : s === "terpakai"
+        ? "Terpakai"
+        : "Aktif";
+
     return `<span class="status s-${s}">${label}</span>`;
   };
+
   const canManage = (item) => item.status === "aktif";
 
-  function showLogin(message="") {
+  function showLogin(message = "") {
     $("appView").classList.add("hidden");
     $("loginView").classList.remove("hidden");
     $("loginError").textContent = message;
   }
+
   function showApp(user) {
     $("loginView").classList.add("hidden");
     $("appView").classList.remove("hidden");
+
     $("sideEmail").textContent = user.email || "Admin";
     $("topEmail").textContent = user.email || "Admin";
+
     switchPage("dashboard");
     loadData();
   }
+
   async function verifySession(session) {
     if (!session) return showLogin();
-    if (ADMIN_UID.startsWith("GANTI_") || session.user.id !== ADMIN_UID) {
+
+    if (
+      ADMIN_UID.startsWith("GANTI_") ||
+      session.user.id !== ADMIN_UID
+    ) {
       await db.auth.signOut();
-      return showLogin("Akun ini tidak memiliki izin admin. Periksa UID admin pada konfigurasi.");
+
+      return showLogin(
+        "Akun ini tidak memiliki izin admin. Periksa UID admin pada konfigurasi."
+      );
     }
+
     showApp(session.user);
   }
 
+  // =========================================================
+  // LOGIN ADMIN
+  // =========================================================
+
   $("loginForm").addEventListener("submit", async (event) => {
     event.preventDefault();
+
     $("loginBtn").disabled = true;
     $("loginBtn").textContent = "Memeriksa...";
     $("loginError").textContent = "";
-    const {data, error} = await db.auth.signInWithPassword({
-      email: $("email").value.trim(),
-      password: $("password").value
-    });
-    $("loginBtn").disabled = false;
-    $("loginBtn").textContent = "Masuk ke Dashboard";
-    if (error) return showLogin("Login gagal: " + error.message);
-    await verifySession(data.session);
+
+    try {
+      const { data, error } = await db.auth.signInWithPassword({
+        email: $("email").value.trim(),
+        password: $("password").value
+      });
+
+      if (error) {
+        showLogin("Login gagal: " + error.message);
+        return;
+      }
+
+      await verifySession(data.session);
+
+    } catch (error) {
+      showLogin("Terjadi kesalahan: " + error.message);
+
+    } finally {
+      $("loginBtn").disabled = false;
+      $("loginBtn").textContent = "Masuk ke Dashboard";
+    }
   });
+
+  // =========================================================
+  // NAVIGASI HALAMAN
+  // =========================================================
 
   function switchPage(page) {
     const management = page === "management";
+
     $("dashboardSection").classList.toggle("hidden", management);
     $("managementSection").classList.toggle("hidden", !management);
+
     document.querySelectorAll(".nav-item[data-page]").forEach((item) => {
       item.classList.toggle("active", item.dataset.page === page);
-      item.setAttribute("aria-current", item.dataset.page === page ? "page" : "false");
+
+      item.setAttribute(
+        "aria-current",
+        item.dataset.page === page ? "page" : "false"
+      );
     });
+
     $("pageEyebrow").textContent = management ? "Manajemen" : "Overview";
-    $("pageTitle").textContent = management ? "Manajemen Resi" : "Dashboard Admin";
+
+    $("pageTitle").textContent = management
+      ? "Manajemen Resi"
+      : "Dashboard Admin";
+
     $("pageWelcome").textContent = management
       ? "Tambah, cari, dan pantau status nomor resi."
       : "Ringkasan aktivitas Smart Drop Box.";
   }
+
   document.querySelectorAll(".nav-item[data-page]").forEach((item) => {
-    item.addEventListener("click", () => switchPage(item.dataset.page));
+    item.addEventListener("click", () => {
+      switchPage(item.dataset.page);
+    });
   });
 
+  // =========================================================
+  // LOGOUT
+  // =========================================================
+
   async function logout() {
-    await db.auth.signOut();
-    rows = [];
-    showLogin("Anda telah keluar dari dashboard.");
+    try {
+      const { error } = await db.auth.signOut();
+
+      if (error) throw error;
+
+      rows = [];
+      showLogin("Anda telah keluar dari dashboard.");
+
+    } catch (error) {
+      notify("Gagal keluar: " + error.message);
+    }
   }
+
   $("logoutBtn").addEventListener("click", logout);
   $("logoutBtnTop").addEventListener("click", logout);
+
+  // =========================================================
+  // MEMUAT DATA RESI
+  // =========================================================
 
   async function loadData() {
     $("desktopRows").innerHTML = "";
     $("mobileRows").innerHTML = "";
+
     $("desktopEmpty").classList.add("hidden");
     $("mobileEmpty").classList.add("hidden");
-    const {data, error} = await db.from(TABLE)
+
+    const { data, error } = await db.from(TABLE)
       .select("nomor_resi,status,created_at,diproses_at,terpakai_at")
-      .order("created_at", {ascending:false});
+      .order("created_at", { ascending:false });
+
     if (error) {
       notify("Gagal memuat data: " + error.message);
-      $("desktopEmpty").textContent = "Data tidak dapat dimuat. Periksa konfigurasi SQL/RLS.";
+
+      $("desktopEmpty").textContent =
+        "Data tidak dapat dimuat. Periksa konfigurasi SQL/RLS.";
+
       $("desktopEmpty").classList.remove("hidden");
-      $("mobileEmpty").textContent = "Data tidak dapat dimuat. Periksa konfigurasi SQL/RLS.";
+
+      $("mobileEmpty").textContent =
+        "Data tidak dapat dimuat. Periksa konfigurasi SQL/RLS.";
+
       $("mobileEmpty").classList.remove("hidden");
+
       return;
     }
+
     rows = data || [];
+
     updateStats();
     renderRows();
   }
 
+  // =========================================================
+  // STATISTIK DASHBOARD
+  // =========================================================
+
   function updateStats() {
     $("totalCount").textContent = rows.length;
-    $("activeCount").textContent = rows.filter(x => x.status === "aktif").length;
-    $("processingCount").textContent = rows.filter(x => x.status === "diproses").length;
-    $("usedCount").textContent = rows.filter(x => x.status === "terpakai").length;
+
+    $("activeCount").textContent =
+      rows.filter(x => x.status === "aktif").length;
+
+    $("processingCount").textContent =
+      rows.filter(x => x.status === "diproses").length;
+
+    $("usedCount").textContent =
+      rows.filter(x => x.status === "terpakai").length;
   }
+
+  // =========================================================
+  // RENDER DATA RESI
+  // =========================================================
 
   function renderRows() {
     const q = $("searchInput").value.trim().toLowerCase();
     const filter = $("statusFilter").value;
+
     const filtered = rows.filter(item =>
       String(item.nomor_resi || "").toLowerCase().includes(q) &&
       (filter === "semua" || item.status === filter)
     );
+
     $("resultCount").textContent = `${filtered.length} data`;
+
     $("desktopRows").innerHTML = filtered.map(item => {
       const actions = canManage(item)
-        ? `<div class="actions"><button class="btn btn-secondary" data-edit="${esc(item.nomor_resi)}">Edit</button><button class="btn btn-danger" data-delete="${esc(item.nomor_resi)}">Hapus</button></div>`
+        ? `<div class="actions">
+            <button class="btn btn-secondary" data-edit="${esc(item.nomor_resi)}">Edit</button>
+            <button class="btn btn-danger" data-delete="${esc(item.nomor_resi)}">Hapus</button>
+          </div>`
         : `<span class="date">Terkunci</span>`;
+
       return `<tr>
         <td><span class="resi-code">${esc(item.nomor_resi)}</span></td>
         <td>${statusHtml(item.status)}</td>
@@ -332,119 +585,271 @@
         <td>${actions}</td>
       </tr>`;
     }).join("");
+
     $("mobileRows").innerHTML = filtered.map(item => {
       const actions = canManage(item)
-        ? `<div class="mobile-actions"><button class="btn btn-secondary" data-edit="${esc(item.nomor_resi)}">Edit Resi</button><button class="btn btn-danger" data-delete="${esc(item.nomor_resi)}">Hapus</button></div>`
+        ? `<div class="mobile-actions">
+            <button class="btn btn-secondary" data-edit="${esc(item.nomor_resi)}">Edit Resi</button>
+            <button class="btn btn-danger" data-delete="${esc(item.nomor_resi)}">Hapus</button>
+          </div>`
         : `<div class="note">Aksi edit/hapus dinonaktifkan untuk status ini.</div>`;
+
       return `<article class="resi-card">
-        <div class="resi-card-top"><span class="resi-code">${esc(item.nomor_resi)}</span>${statusHtml(item.status)}</div>
+        <div class="resi-card-top">
+          <span class="resi-code">${esc(item.nomor_resi)}</span>
+          ${statusHtml(item.status)}
+        </div>
+
         <div class="meta-grid">
-          <div><div class="meta-label">Ditambahkan</div><div class="meta-value">${dateText(item.created_at)}</div></div>
-          <div><div class="meta-label">Mulai diproses</div><div class="meta-value">${dateText(item.diproses_at)}</div></div>
-          <div><div class="meta-label">Digunakan / selesai</div><div class="meta-value">${dateText(item.terpakai_at)}</div></div>
-        </div>${actions}
+          <div>
+            <div class="meta-label">Ditambahkan</div>
+            <div class="meta-value">${dateText(item.created_at)}</div>
+          </div>
+
+          <div>
+            <div class="meta-label">Mulai diproses</div>
+            <div class="meta-value">${dateText(item.diproses_at)}</div>
+          </div>
+
+          <div>
+            <div class="meta-label">Digunakan / selesai</div>
+            <div class="meta-value">${dateText(item.terpakai_at)}</div>
+          </div>
+        </div>
+
+        ${actions}
       </article>`;
     }).join("");
+
     const empty = filtered.length === 0;
+
     $("desktopEmpty").classList.toggle("hidden", !empty);
     $("mobileEmpty").classList.toggle("hidden", !empty);
-    $("desktopEmpty").textContent = rows.length ? "Tidak ada resi yang cocok dengan pencarian." : "Belum ada data resi.";
+
+    $("desktopEmpty").textContent = rows.length
+      ? "Tidak ada resi yang cocok dengan pencarian."
+      : "Belum ada data resi.";
+
     $("mobileEmpty").textContent = $("desktopEmpty").textContent;
   }
 
   $("searchInput").addEventListener("input", renderRows);
   $("statusFilter").addEventListener("change", renderRows);
 
+  // =========================================================
+  // TAMBAH DAN EDIT RESI
+  // =========================================================
+
   async function saveResi() {
     const value = $("resiInput").value.trim();
-    if (!value) return notify("Nomor resi tidak boleh kosong.");
+
+    if (!value) {
+      return notify("Nomor resi tidak boleh kosong.");
+    }
+
     $("saveResiBtn").disabled = true;
+
     try {
       if (editingResi) {
-        const {data, error} = await db.from(TABLE).update({nomor_resi:value})
-          .eq("nomor_resi", editingResi).eq("status","aktif").select();
+        const { data, error } = await db.from(TABLE)
+          .update({ nomor_resi:value })
+          .eq("nomor_resi", editingResi)
+          .eq("status", "aktif")
+          .select();
+
         if (error) throw error;
-        if (!data || data.length !== 1) throw new Error("Resi tidak ditemukan, duplikat, atau statusnya bukan aktif.");
+
+        if (!data || data.length !== 1) {
+          throw new Error(
+            "Resi tidak ditemukan, duplikat, atau statusnya bukan aktif."
+          );
+        }
+
         notify("Nomor resi berhasil diperbarui.");
+
       } else {
-        const duplicate = await db.from(TABLE).select("nomor_resi").eq("nomor_resi",value).maybeSingle();
+        const duplicate = await db.from(TABLE)
+          .select("nomor_resi")
+          .eq("nomor_resi", value)
+          .maybeSingle();
+
         if (duplicate.error) throw duplicate.error;
-        if (duplicate.data) throw new Error("Nomor resi sudah terdaftar.");
-        const {error} = await db.from(TABLE).insert({nomor_resi:value,status:"aktif"});
+
+        if (duplicate.data) {
+          throw new Error("Nomor resi sudah terdaftar.");
+        }
+
+        const { error } = await db.from(TABLE).insert({
+          nomor_resi:value,
+          status:"aktif"
+        });
+
         if (error) throw error;
+
         notify("Nomor resi berhasil ditambahkan.");
       }
+
       resetForm();
       await loadData();
+
     } catch (error) {
       notify("Gagal menyimpan: " + error.message);
+
     } finally {
       $("saveResiBtn").disabled = false;
     }
   }
+
   $("saveResiBtn").addEventListener("click", saveResi);
-  $("resiInput").addEventListener("keydown", e => { if (e.key === "Enter") saveResi(); });
+
+  $("resiInput").addEventListener("keydown", e => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      saveResi();
+    }
+  });
 
   function startEdit(resi) {
     const item = rows.find(x => x.nomor_resi === resi);
-    if (!item || !canManage(item)) return notify("Hanya resi aktif yang dapat diedit.");
+
+    if (!item || !canManage(item)) {
+      return notify("Hanya resi aktif yang dapat diedit.");
+    }
+
     editingResi = resi;
+
     $("resiInput").value = resi;
     $("formTitle").textContent = "Edit Nomor Resi";
     $("saveResiBtn").textContent = "Simpan Perubahan";
     $("cancelEditBtn").classList.remove("hidden");
+
     $("resiInput").focus();
-    window.scrollTo({top:0,behavior:"smooth"});
+
+    window.scrollTo({
+      top:0,
+      behavior:"smooth"
+    });
   }
+
   function resetForm() {
     editingResi = null;
+
     $("resiInput").value = "";
     $("formTitle").textContent = "Tambah Nomor Resi";
     $("saveResiBtn").textContent = "Tambah Resi";
     $("cancelEditBtn").classList.add("hidden");
   }
+
   $("cancelEditBtn").addEventListener("click", resetForm);
+
+  // =========================================================
+  // HAPUS RESI
+  // =========================================================
 
   function openDelete(resi) {
     const item = rows.find(x => x.nomor_resi === resi);
-    if (!item || !canManage(item)) return notify("Hanya resi aktif yang dapat dihapus.");
+
+    if (!item || !canManage(item)) {
+      return notify("Hanya resi aktif yang dapat dihapus.");
+    }
+
     deletingResi = resi;
-    $("confirmText").textContent = `Nomor resi ${resi} akan dihapus permanen. Tindakan ini tidak dapat dibatalkan.`;
+
+    $("confirmText").textContent =
+      `Nomor resi ${resi} akan dihapus permanen. Tindakan ini tidak dapat dibatalkan.`;
+
     $("confirmModal").classList.remove("hidden");
   }
+
   $("cancelDeleteBtn").addEventListener("click", () => {
     deletingResi = null;
     $("confirmModal").classList.add("hidden");
   });
+
   $("confirmDeleteBtn").addEventListener("click", async () => {
     if (!deletingResi) return;
+
     $("confirmDeleteBtn").disabled = true;
+
     const target = deletingResi;
-    const {data, error} = await db.from(TABLE).delete()
-      .eq("nomor_resi", target).eq("status","aktif").select();
-    $("confirmDeleteBtn").disabled = false;
-    $("confirmModal").classList.add("hidden");
-    deletingResi = null;
-    if (error) return notify("Gagal menghapus: " + error.message);
-    if (!data || data.length !== 1) return notify("Resi tidak ditemukan atau statusnya sudah berubah.");
-    notify("Nomor resi berhasil dihapus.");
-    if (editingResi === target) resetForm();
-    loadData();
+
+    try {
+      const { data, error } = await db.from(TABLE)
+        .delete()
+        .eq("nomor_resi", target)
+        .eq("status", "aktif")
+        .select();
+
+      if (error) throw error;
+
+      $("confirmModal").classList.add("hidden");
+      deletingResi = null;
+
+      if (!data || data.length !== 1) {
+        return notify("Resi tidak ditemukan atau statusnya sudah berubah.");
+      }
+
+      notify("Nomor resi berhasil dihapus.");
+
+      if (editingResi === target) {
+        resetForm();
+      }
+
+      await loadData();
+
+    } catch (error) {
+      notify("Gagal menghapus: " + error.message);
+
+    } finally {
+      $("confirmDeleteBtn").disabled = false;
+    }
   });
+
+  // =========================================================
+  // EVENT TOMBOL EDIT DAN HAPUS
+  // =========================================================
 
   document.addEventListener("click", (event) => {
     const edit = event.target.closest("[data-edit]");
     const del = event.target.closest("[data-delete]");
-    if (edit) startEdit(edit.dataset.edit);
-    if (del) openDelete(del.dataset.delete);
+
+    if (edit) {
+      startEdit(edit.dataset.edit);
+    }
+
+    if (del) {
+      openDelete(del.dataset.delete);
+    }
   });
 
-  db.auth.getSession().then(({data}) => verifySession(data.session));
-  db.auth.onAuthStateChange((_event, session) => {
-    if (!session) showLogin();
-    else if (!$("appView").classList.contains("hidden")) verifySession(session);
+  // =========================================================
+  // PEMERIKSAAN SESSION SUPABASE
+  // =========================================================
+
+  async function initializeAuth() {
+    try {
+      const { data, error } = await db.auth.getSession();
+
+      if (error) throw error;
+
+      await verifySession(data.session);
+
+    } catch (error) {
+      showLogin("Gagal memeriksa sesi: " + error.message);
+    }
+  }
+
+  db.auth.onAuthStateChange((event, session) => {
+    if (event === "SIGNED_OUT") {
+      showLogin();
+    }
   });
+
+  initializeAuth();
+
 })();
 </script>
+
 </body>
 </html>
+```
